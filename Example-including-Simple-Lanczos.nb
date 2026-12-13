@@ -1,0 +1,1042 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 14.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[     35105,       1034]
+NotebookOptionsPosition[     33883,       1006]
+NotebookOutlinePosition[     34289,       1022]
+CellTagsIndexPosition[     34246,       1019]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"SetDirectory", "[", 
+   RowBox[{"NotebookDirectory", "[", "]"}], "]"}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Needs", "[", "\"\<GnPairing`\>\"", "]"}], "  ", 
+  RowBox[{"(*", " ", 
+   RowBox[{"The", " ", "GnPairing", " ", "Package"}], "*)"}], 
+  "\[IndentingNewLine]", "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"Timing", "[", 
+   RowBox[{
+    RowBox[{"p", "=", "16"}], ";", 
+    RowBox[{"(*", "  ", 
+     RowBox[{"Number", " ", "of", " ", "orbits"}], " ", "*)"}], " ", 
+    "\[IndentingNewLine]", 
+    RowBox[{"k", "=", "8"}], ";", 
+    RowBox[{"(*", " ", 
+     RowBox[{"Number", " ", "of", " ", "nucleon", " ", "pairs"}], " ", "*)"}],
+     "\[IndentingNewLine]", " ", 
+    RowBox[{"(*", 
+     RowBox[{
+      RowBox[{"*", " ", 
+       StyleBox["Input",
+        FontSize->18,
+        FontWeight->"Bold",
+        FontColor->GrayLevel[0]], 
+       StyleBox[" ",
+        FontSize->18,
+        FontWeight->"Bold",
+        FontColor->GrayLevel[0]], 
+       StyleBox["Quasispins",
+        FontSize->18,
+        FontWeight->"Bold",
+        FontColor->GrayLevel[0]], 
+       StyleBox[" ",
+        FontSize->18,
+        FontWeight->"Bold",
+        FontColor->GrayLevel[0]], 
+       StyleBox["of",
+        FontSize->18,
+        FontWeight->"Bold",
+        FontColor->GrayLevel[0]], 
+       StyleBox[" ",
+        FontSize->18,
+        FontWeight->"Bold",
+        FontColor->GrayLevel[0]], 
+       StyleBox["deformed",
+        FontSize->18,
+        FontWeight->"Bold",
+        FontColor->GrayLevel[0]], 
+       StyleBox[" ",
+        FontSize->18,
+        FontWeight->"Bold",
+        FontColor->GrayLevel[0]], 
+       StyleBox["orbits",
+        FontSize->18,
+        FontWeight->"Bold",
+        FontColor->GrayLevel[0]], 
+       StyleBox[" ",
+        FontSize->18,
+        FontWeight->"Bold",
+        FontColor->GrayLevel[0]], 
+       StyleBox[
+        RowBox[{"S", "[", "i", "]"}],
+        FontSize->18,
+        FontWeight->"Bold",
+        FontColor->GrayLevel[0]]}], 
+      StyleBox["=",
+       FontSize->18,
+       FontWeight->"Bold",
+       FontColor->GrayLevel[0]], 
+      StyleBox[
+       RowBox[{
+        RowBox[{"1", "/", "2"}], " ", "for", " ", "all", " ", "i"}],
+       FontSize->18,
+       FontWeight->"Bold",
+       FontColor->GrayLevel[0]]}], 
+     StyleBox[" ",
+      FontSize->18,
+      FontWeight->"Bold"], "**)"}], "\[IndentingNewLine]", 
+    RowBox[{"Table", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"S", "[", "i", "]"}], "=", 
+       RowBox[{"1", "/", "2"}]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"i", ",", "1", ",", "p"}], "}"}]}], "]"}], ";", 
+    "\[IndentingNewLine]", 
+    RowBox[{"Table", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"epsilon", "[", "i", "]"}], "=", "i"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"i", ",", "p"}], "}"}]}], "]"}], ";", " ", 
+    RowBox[{"(*", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"--", 
+        RowBox[{"--", 
+         StyleBox["Input",
+          FontSize->18,
+          FontWeight->"Bold",
+          FontColor->RGBColor[0., 0., 0.]]}]}], 
+       StyleBox[" ",
+        FontSize->18,
+        FontWeight->"Bold",
+        FontColor->RGBColor[0., 0., 0.]], 
+       StyleBox["single",
+        FontSize->18,
+        FontWeight->"Bold",
+        FontColor->RGBColor[0., 0., 0.]]}], 
+      StyleBox["-",
+       FontSize->18,
+       FontWeight->"Bold",
+       FontColor->RGBColor[0., 0., 0.]], 
+      RowBox[{
+       StyleBox["particle",
+        FontSize->18,
+        FontWeight->"Bold",
+        FontColor->RGBColor[0., 0., 0.]], 
+       StyleBox[" ",
+        FontSize->18,
+        FontWeight->"Bold",
+        FontColor->RGBColor[0., 0., 0.]], 
+       RowBox[{
+        RowBox[{
+         StyleBox["energies",
+          FontSize->18,
+          FontWeight->"Bold",
+          FontColor->RGBColor[0., 0., 0.]], "--"}], "--"}]}], "-"}], "*)"}], 
+    "\n", 
+    RowBox[{"Table", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"G", "[", 
+        RowBox[{"i", ",", "j"}], "]"}], "=", 
+       RowBox[{
+        RowBox[{"-", "1."}], "/", "2"}]}], ",", 
+      RowBox[{"{", 
+       RowBox[{"i", ",", "p"}], "}"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"j", ",", "p"}], "}"}]}], "]"}], ";", " ", 
+    RowBox[{"(*", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"--", 
+        RowBox[{"--", 
+         StyleBox["Input",
+          FontSize->18,
+          FontWeight->"Bold",
+          FontColor->RGBColor[0., 0., 0.]]}]}], 
+       StyleBox[" ",
+        FontSize->18,
+        FontWeight->"Bold",
+        FontColor->RGBColor[0., 0., 0.]], 
+       StyleBox["Pairing",
+        FontSize->18,
+        FontWeight->"Bold",
+        FontColor->RGBColor[0., 0., 0.]], 
+       StyleBox[" ",
+        FontSize->18,
+        FontWeight->"Bold",
+        FontColor->RGBColor[0., 0., 0.]], 
+       RowBox[{
+        RowBox[{
+         StyleBox["strangths",
+          FontSize->18,
+          FontWeight->"Bold",
+          FontColor->RGBColor[0., 0., 0.]], "--"}], "--"}]}], "-"}], "*)"}], 
+    "\[IndentingNewLine]", 
+    RowBox[{"Result", "=", 
+     RowBox[{"GnPairing", "[", 
+      RowBox[{"p", ",", "k", ",", "S", ",", "epsilon", ",", "G"}], "]"}]}], 
+    ";", "\n", 
+    RowBox[{"Hp", "=", 
+     RowBox[{"Result", "[", "\"\<Hamiltonian\>\"", "]"}]}], ";"}], "   ", 
+   "]"}], "\[IndentingNewLine]", 
+  RowBox[{"(*", " ", 
+   StyleBox[
+    RowBox[{
+    "Hp", " ", "denotes", " ", "the", " ", "final", " ", "Hamiltonian", " ", 
+     "matirx"}],
+    FontSize->18,
+    FontWeight->"Bold",
+    FontColor->RGBColor[0., 0., 0.]], 
+   StyleBox[" ",
+    FontSize->18,
+    FontWeight->"Bold",
+    FontColor->RGBColor[0., 0., 0.]], "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Smax", "=", 
+    RowBox[{"Sum", "[", 
+     RowBox[{
+      RowBox[{"S", "[", "i", "]"}], ",", 
+      RowBox[{"{", 
+       RowBox[{"i", ",", "1", ",", "p"}], "}"}]}], "]"}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"H0", "=", 
+    RowBox[{"Hp", "+", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"1.", "/", "2"}], ")"}], " ", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"Smax", 
+         RowBox[{"(", 
+          RowBox[{"Smax", "+", "1"}], ")"}]}], "-", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"k", "-", "Smax"}], ")"}], 
+         RowBox[{"(", 
+          RowBox[{"k", "-", "Smax", "-", "1"}], ")"}]}]}], ")"}], " ", 
+      RowBox[{"IdentityMatrix", "[", 
+       RowBox[{"Length", "[", "Hp", "]"}], "]"}]}]}]}], ";"}], 
+  "\[IndentingNewLine]"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"Timing", "[", "\[IndentingNewLine]", 
+    RowBox[{"(*", 
+     RowBox[{"*", " ", 
+      StyleBox[
+       RowBox[{"Eigensystem", "[", 
+        RowBox[{
+         RowBox[{"N", "[", "H0", "]"}], ",", 
+         RowBox[{"-", "7"}]}], "]"}],
+       FontWeight->"Normal",
+       FontColor->RGBColor[0., 0., 1.]], 
+      StyleBox[" ",
+       FontWeight->"Normal",
+       FontColor->RGBColor[0., 0., 1.]], 
+      StyleBox["provides",
+       FontWeight->"Normal",
+       FontColor->RGBColor[0., 0., 1.]], 
+      StyleBox[" ",
+       FontWeight->"Normal",
+       FontColor->RGBColor[0., 0., 1.]], 
+      StyleBox["the",
+       FontWeight->"Normal",
+       FontColor->RGBColor[0., 0., 1.]], 
+      StyleBox[" ",
+       FontWeight->"Normal",
+       FontColor->RGBColor[0., 0., 1.]], 
+      StyleBox["7",
+       FontWeight->"Normal",
+       FontColor->RGBColor[0., 0., 1.]], 
+      StyleBox["  ",
+       FontWeight->"Normal",
+       FontColor->RGBColor[0., 0., 1.]], 
+      StyleBox["lowest",
+       FontWeight->"Normal",
+       FontColor->RGBColor[0., 0., 1.]], 
+      StyleBox[" ",
+       FontWeight->"Normal",
+       FontColor->RGBColor[0., 0., 1.]], 
+      StyleBox["eigenvalues",
+       FontWeight->"Normal",
+       FontColor->RGBColor[0., 0., 1.]], 
+      StyleBox[" ",
+       FontWeight->"Normal",
+       FontColor->RGBColor[0., 0., 1.]], 
+      StyleBox["in",
+       FontWeight->"Normal",
+       FontColor->RGBColor[0., 0., 1.]], 
+      StyleBox[" ",
+       FontWeight->"Normal",
+       FontColor->RGBColor[0., 0., 1.]], 
+      StyleBox["magnitude",
+       FontWeight->"Normal",
+       FontColor->RGBColor[0., 0., 1.]]}], " ", "**)"}], 
+    "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{"vals", ",", "vecs"}], "}"}], "=", 
+      RowBox[{"Chop", "[", 
+       RowBox[{"Eigensystem", "[", 
+        RowBox[{
+         RowBox[{"N", "[", "H0", "]"}], ",", 
+         RowBox[{"-", "7"}], ",", 
+         RowBox[{"Method", "->", "\"\<Arnoldi\>\""}]}], "]"}], "]"}]}], ";", 
+     "\[IndentingNewLine]", "\[IndentingNewLine]", 
+     RowBox[{"(*", " ", 
+      RowBox[{
+      "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+        "===", "===", "===", "===", "===", "===", "===", "===", "===", 
+       "\[Equal]"}], "*)"}], "\[IndentingNewLine]", 
+     RowBox[{"(*", 
+      StyleBox[
+       RowBox[{
+       "Deterministic", " ", "phase", " ", "fixing", " ", "of", " ", "real", 
+        " ", "eigenvectors", " ", "added"}],
+       FontWeight->"Bold",
+       FontColor->RGBColor[0., 0., 1.]], " ", "*)"}], "\[IndentingNewLine]", 
+     RowBox[{"(*", 
+      RowBox[{
+       StyleBox["The",
+        FontSize->16,
+        FontWeight->"Bold",
+        FontColor->RGBColor[0., 0., 1.]], 
+       StyleBox[" ",
+        FontSize->16,
+        FontWeight->"Bold",
+        FontColor->RGBColor[0., 0., 1.]], 
+       StyleBox["first",
+        FontSize->16,
+        FontWeight->"Bold",
+        FontColor->RGBColor[0., 0., 1.]], 
+       StyleBox[" ",
+        FontSize->16,
+        FontWeight->"Bold",
+        FontColor->RGBColor[0., 0., 1.]], 
+       StyleBox["numerically",
+        FontSize->16,
+        FontWeight->"Bold",
+        FontColor->RGBColor[0., 0., 1.]], 
+       StyleBox[" ",
+        FontSize->16,
+        FontWeight->"Bold",
+        FontColor->RGBColor[0., 0., 1.]], 
+       StyleBox["nonzero",
+        FontSize->16,
+        FontWeight->"Bold",
+        FontColor->RGBColor[0., 0., 1.]], 
+       StyleBox[" ",
+        FontSize->16,
+        FontWeight->"Bold",
+        FontColor->RGBColor[0., 0., 1.]], 
+       StyleBox["component",
+        FontSize->16,
+        FontWeight->"Bold",
+        FontColor->RGBColor[0., 0., 1.]], 
+       StyleBox[" ",
+        FontSize->16,
+        FontWeight->"Bold",
+        FontColor->RGBColor[0., 0., 1.]], 
+       StyleBox["is",
+        FontSize->16,
+        FontWeight->"Bold",
+        FontColor->RGBColor[0., 0., 1.]], 
+       StyleBox[" ",
+        FontSize->16,
+        FontWeight->"Bold",
+        FontColor->RGBColor[0., 0., 1.]], 
+       StyleBox["made",
+        FontSize->16,
+        FontWeight->"Bold",
+        FontColor->RGBColor[0., 0., 1.]], 
+       StyleBox[" ",
+        FontSize->16,
+        FontWeight->"Bold",
+        FontColor->RGBColor[0., 0., 1.]], 
+       RowBox[{
+        StyleBox["positive",
+         FontSize->16,
+         FontWeight->"Bold",
+         FontColor->RGBColor[0., 0., 1.]], "."}]}], "*)"}], 
+     RowBox[{"(*", 
+      RowBox[{
+      "===", "===", "===", "===", "===", "===", "===", "===", "===", "===", "===",
+        "===", "===", "===", "===", "===", "===", "===", "===", "===", 
+       "\[Equal]"}], "*)"}], "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{"PhaseFixEigenvectors", "[", 
+       RowBox[{"vecs_", ",", 
+        RowBox[{"tol_", ":", " ", 
+         RowBox[{"10", "^", 
+          RowBox[{"-", "12"}]}]}]}], "]"}], ":=", 
+      RowBox[{"Map", "[", 
+       RowBox[{
+        RowBox[{"Function", "[", 
+         RowBox[{"v", ",", 
+          RowBox[{"Module", "[", 
+           RowBox[{
+            RowBox[{"{", "pos", "}"}], ",", 
+            RowBox[{
+             RowBox[{"pos", "=", 
+              RowBox[{"FirstPosition", "[", 
+               RowBox[{
+                RowBox[{"Abs", "[", "v", "]"}], ",", 
+                RowBox[{"x_", "/;", 
+                 RowBox[{"x", ">", "tol"}]}]}], "]"}]}], ";", 
+             "\[IndentingNewLine]", 
+             RowBox[{"If", "[", 
+              RowBox[{
+               RowBox[{
+                RowBox[{"v", "[", 
+                 RowBox[{"[", 
+                  RowBox[{"First", "[", "pos", "]"}], "]"}], "]"}], "<", 
+                "0"}], ",", 
+               RowBox[{"-", "v"}], ",", "v"}], "]"}]}]}], "]"}]}], "]"}], ",",
+         "vecs"}], "]"}]}], ";", "\[IndentingNewLine]", "   ", 
+     RowBox[{"(*", 
+      StyleBox[
+       RowBox[{
+        StyleBox["vecs",
+         FontWeight->"Normal"], 
+        StyleBox[" ",
+         FontWeight->"Normal"], 
+        StyleBox["are",
+         FontWeight->"Normal"], 
+        StyleBox[" ",
+         FontWeight->"Normal"], 
+        StyleBox["the",
+         FontWeight->"Normal"], 
+        StyleBox[" ",
+         FontWeight->"Normal"], 
+        StyleBox["corresponding",
+         FontWeight->"Normal"], 
+        StyleBox[" ",
+         FontWeight->"Normal"], 
+        StyleBox["Deterministic",
+         FontWeight->"Bold"], 
+        StyleBox[" ",
+         FontWeight->"Bold"], 
+        StyleBox["phase",
+         FontWeight->"Bold"], 
+        StyleBox[" ",
+         FontWeight->"Bold"], 
+        StyleBox["fixed",
+         FontWeight->"Bold"], 
+        StyleBox[" ",
+         FontWeight->"Bold"], 
+        StyleBox["real",
+         FontWeight->"Bold"], 
+        StyleBox[" ",
+         FontWeight->"Bold"], 
+        StyleBox["eigenvectors",
+         FontWeight->"Bold"]}],
+       FontColor->RGBColor[0., 0., 1.]], 
+      StyleBox[" ",
+       FontWeight->"Bold",
+       FontColor->RGBColor[0., 0., 1.]], "*)"}], "  ", "\[IndentingNewLine]", 
+     " ", 
+     RowBox[{"vecs", "=", 
+      RowBox[{"PhaseFixEigenvectors", "[", "vecs", "]"}]}], ";", 
+     RowBox[{"Sort", "[", "vals", "]"}]}], "]"}], ";"}], 
+  "\[IndentingNewLine]", 
+  StyleBox[
+   RowBox[{
+    StyleBox["(*",
+     FontWeight->"Bold"], 
+    RowBox[{
+     RowBox[{
+      StyleBox["*",
+       FontWeight->"Bold"], 
+      StyleBox[" ",
+       FontWeight->"Bold"], 
+      StyleBox["For",
+       FontWeight->"Normal"], 
+      StyleBox[" ",
+       FontWeight->"Normal"], 
+      StyleBox["the",
+       FontWeight->"Normal"], 
+      StyleBox[" ",
+       FontWeight->"Normal"], 
+      StyleBox["standard",
+       FontWeight->"Normal"], 
+      StyleBox[" ",
+       FontWeight->"Normal"], 
+      StyleBox["pairing",
+       FontWeight->"Normal"]}], 
+     StyleBox[",",
+      FontWeight->"Normal"], 
+     StyleBox[" ",
+      FontWeight->"Normal"], 
+     StyleBox[
+      RowBox[{
+       RowBox[{
+       "H0", " ", "is", " ", "always", " ", "positive", " ", "s", " ", 
+        "semi"}], "-", "definite"}],
+      FontWeight->"Normal"]}], 
+    StyleBox[" ",
+     FontWeight->"Bold"], 
+    StyleBox["**)",
+     FontWeight->"Bold"]}],
+   FontColor->RGBColor[0., 0., 1.]], 
+  StyleBox["\[IndentingNewLine]",
+   FontWeight->"Bold",
+   FontColor->RGBColor[0., 0., 1.]], 
+  StyleBox[
+   RowBox[{
+    StyleBox["(*",
+     FontWeight->"Bold"], 
+    RowBox[{
+     StyleBox["*",
+      FontWeight->"Bold"], 
+     StyleBox["The",
+      FontWeight->"Normal"], 
+     StyleBox[" ",
+      FontWeight->"Normal"], 
+     StyleBox["following",
+      FontWeight->"Normal"], 
+     StyleBox[" ",
+      FontWeight->"Normal"], 
+     StyleBox["gives",
+      FontWeight->"Normal"], 
+     StyleBox[" ",
+      FontWeight->"Normal"], 
+     StyleBox["the",
+      FontWeight->"Normal"], 
+     StyleBox[" ",
+      FontWeight->"Normal"], 
+     StyleBox["first",
+      FontWeight->"Normal"], 
+     StyleBox[" ",
+      FontWeight->"Normal"], 
+     StyleBox["7",
+      FontWeight->"Normal"], 
+     StyleBox[" ",
+      FontWeight->"Normal"], 
+     StyleBox["lowest",
+      FontWeight->"Normal"], 
+     StyleBox[" ",
+      FontWeight->"Normal"], 
+     StyleBox["eigenvalues",
+      FontWeight->"Normal"]}], 
+    StyleBox[" ",
+     FontWeight->"Bold"], 
+    StyleBox["**)",
+     FontWeight->"Bold"]}],
+   FontColor->RGBColor[0., 0., 1.]]}], "\[IndentingNewLine]", 
+ RowBox[{"Sort", "[", 
+  RowBox[{"vals", "-", 
+   RowBox[{
+    RowBox[{"(", 
+     RowBox[{"1.", "/", "2"}], ")"}], " ", 
+    RowBox[{"(", 
+     RowBox[{
+      RowBox[{"Smax", 
+       RowBox[{"(", 
+        RowBox[{"Smax", "+", "1"}], ")"}]}], "-", 
+      RowBox[{
+       RowBox[{"(", 
+        RowBox[{"k", "-", "Smax"}], ")"}], 
+       RowBox[{"(", 
+        RowBox[{"k", "-", "Smax", "-", "1"}], ")"}]}]}], ")"}]}]}], 
+  "]"}], "\[IndentingNewLine]"}], "Input",
+ CellChangeTimes->{{4.0058434165911016`*^9, 4.0058434168261623`*^9}, {
+   4.005843514566334*^9, 4.0058435163023367`*^9}, 4.00584373994153*^9, {
+   4.006098630845915*^9, 4.0060986774642467`*^9}, {4.006098724156185*^9, 
+   4.0060987293948727`*^9}},
+ CellLabel->"In[27]:=",ExpressionUUID->"4f5ccf6a-cb11-374d-a3af-20cc2fd51bbf"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData["\<\"\\n== GnPairing Hamiltonian Builder ==\"\>"], "Print",
+ CellChangeTimes->{4.005843549761991*^9, 4.0058436450841484`*^9, 
+  4.0058437027767305`*^9, 4.0060987371794186`*^9},
+ CellLabel->
+  "During evaluation of \
+In[27]:=",ExpressionUUID->"65a6e46e-a27f-d04d-bcad-7b1bc609562c"],
+
+Cell[BoxData[
+ InterpretationBox[
+  RowBox[{"\<\"Dimension = \"\>", "\[InvisibleSpace]", "12870"}],
+  SequenceForm["Dimension = ", 12870],
+  Editable->False]], "Print",
+ CellChangeTimes->{4.005843549761991*^9, 4.0058436450841484`*^9, 
+  4.0058437027767305`*^9, 4.0060987373044853`*^9},
+ CellLabel->
+  "During evaluation of \
+In[27]:=",ExpressionUUID->"94c9727c-e8ee-fa45-b252-f458511a73f9"],
+
+Cell[BoxData["\<\"Matrix built successfully.\"\>"], "Print",
+ CellChangeTimes->{4.005843549761991*^9, 4.0058436450841484`*^9, 
+  4.0058437027767305`*^9, 4.0060987419013023`*^9},
+ CellLabel->
+  "During evaluation of \
+In[27]:=",ExpressionUUID->"b07720b1-d2b2-7748-8dd3-189d6c073883"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"4.6875`", ",", "Null"}], "}"}]], "Output",
+ CellChangeTimes->{4.005843554188019*^9, 4.00584364952594*^9, 
+  4.005843707454117*^9, 4.006098741916958*^9},
+ CellLabel->"Out[29]=",ExpressionUUID->"97fa3e87-97a4-674a-aaed-d15bc58fc78d"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "64.49178366589848`", ",", "68.20676640609535`", ",", "69.88809195912238`", 
+   ",", "69.88809195912285`", ",", "71.6972414602143`", ",", 
+   "71.69724146021517`", ",", "72.76097008541959`"}], "}"}]], "Output",
+ CellChangeTimes->{4.005843554188019*^9, 4.00584364952594*^9, 
+  4.005843707454117*^9, 4.0060987823684044`*^9},
+ CellLabel->"Out[33]=",ExpressionUUID->"2a351a8e-7735-3548-b954-eb422bb79ee8"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   StyleBox[
+    RowBox[{
+     RowBox[{
+     "Simple", " ", "Lanczos", " ", "Algorithm", " ", "For", " ", "Sparse", 
+      " ", "Symmetric", " ", "Matrices"}], ",", 
+     RowBox[{"such", " ", "as", " ", "Hp", " ", "in", " ", "GnPairing"}]}],
+    FontSize->18,
+    FontColor->RGBColor[0, 0, 1]], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"ClearAll", "[", "LanczosEigenvalues", "]"}], ";"}], "\n", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Options", "[", "LanczosEigenvalues", "]"}], "=", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"MaxIterations", "\[Rule]", "Automatic"}], ",", 
+       RowBox[{"Tolerance", "\[Rule]", 
+        RowBox[{"10", "^", 
+         RowBox[{"-", "10"}]}]}], ",", 
+       RowBox[{"\"\<Which\>\"", "\[Rule]", "\"\<Smallest\>\""}], ",", 
+       RowBox[{"\"\<StartingVector\>\"", "\[Rule]", "Automatic"}], ",", 
+       RowBox[{"\"\<ReturnVectors\>\"", "\[Rule]", "False"}]}], "}"}]}], 
+    ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"LanczosEigenvalues", "[", 
+     RowBox[{
+      RowBox[{"A_", "?", "MatrixQ"}], ",", "k_Integer", ",", 
+      RowBox[{"opts", ":", 
+       RowBox[{"OptionsPattern", "[", "]"}]}]}], "]"}], ":=", 
+    RowBox[{"Module", "[", 
+     RowBox[{
+      RowBox[{"{", 
+       RowBox[{
+       "n", ",", "maxIter", ",", "tol", ",", "which", ",", "v0", ",", "alpha",
+         ",", "beta", ",", "V", ",", "w", ",", "j", ",", "m", ",", "T", ",", 
+        "vals", ",", "vecs", ",", "idx", ",", "residual"}], "}"}], ",", 
+      RowBox[{
+       RowBox[{"n", "=", 
+        RowBox[{"Length", "[", "A", "]"}]}], ";", "\[IndentingNewLine]", 
+       RowBox[{"maxIter", "=", 
+        RowBox[{"Replace", "[", 
+         RowBox[{
+          RowBox[{"OptionValue", "[", "MaxIterations", "]"}], ",", 
+          RowBox[{"Automatic", "\[RuleDelayed]", 
+           RowBox[{"Min", "[", 
+            RowBox[{
+             RowBox[{"Max", "[", 
+              RowBox[{
+               RowBox[{"4", " ", "k"}], ",", "20"}], "]"}], ",", "n"}], 
+            "]"}]}]}], "]"}]}], ";", "\[IndentingNewLine]", 
+       RowBox[{"tol", "=", 
+        RowBox[{"Replace", "[", 
+         RowBox[{
+          RowBox[{"OptionValue", "[", "Tolerance", "]"}], ",", 
+          RowBox[{"Automatic", "\[Rule]", 
+           RowBox[{"10", "^", 
+            RowBox[{"-", "10"}]}]}]}], "]"}]}], ";", "\[IndentingNewLine]", 
+       RowBox[{"which", "=", 
+        RowBox[{"OptionValue", "[", "\"\<Which\>\"", "]"}]}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"v0", "=", 
+        RowBox[{"Replace", "[", 
+         RowBox[{
+          RowBox[{"OptionValue", "[", "\"\<StartingVector\>\"", "]"}], ",", 
+          RowBox[{"Automatic", "\[RuleDelayed]", 
+           RowBox[{"RandomReal", "[", 
+            RowBox[{
+             RowBox[{"{", 
+              RowBox[{
+               RowBox[{"-", "1"}], ",", "1"}], "}"}], ",", "n"}], "]"}]}]}], 
+         "]"}]}], ";", "\[IndentingNewLine]", 
+       RowBox[{"v0", "=", 
+        RowBox[{"N", "[", 
+         RowBox[{"v0", "/", 
+          RowBox[{"Norm", "[", "v0", "]"}]}], "]"}]}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"alpha", "=", 
+        RowBox[{"ConstantArray", "[", 
+         RowBox[{"0.", ",", "maxIter"}], "]"}]}], ";", "\[IndentingNewLine]", 
+       RowBox[{"beta", "=", 
+        RowBox[{"ConstantArray", "[", 
+         RowBox[{"0.", ",", "maxIter"}], "]"}]}], ";", "\[IndentingNewLine]", 
+       RowBox[{"V", "=", 
+        RowBox[{"ConstantArray", "[", 
+         RowBox[{"0.", ",", 
+          RowBox[{"{", 
+           RowBox[{"maxIter", ",", "n"}], "}"}]}], "]"}]}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{
+        RowBox[{"V", "[", 
+         RowBox[{"[", "1", "]"}], "]"}], "=", "v0"}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"w", "=", 
+        RowBox[{"A", ".", 
+         RowBox[{"V", "[", 
+          RowBox[{"[", "1", "]"}], "]"}]}]}], ";", "\[IndentingNewLine]", 
+       RowBox[{
+        RowBox[{"alpha", "[", 
+         RowBox[{"[", "1", "]"}], "]"}], "=", 
+        RowBox[{
+         RowBox[{"V", "[", 
+          RowBox[{"[", "1", "]"}], "]"}], ".", "w"}]}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"w", "=", 
+        RowBox[{"w", "-", 
+         RowBox[{
+          RowBox[{"alpha", "[", 
+           RowBox[{"[", "1", "]"}], "]"}], " ", 
+          RowBox[{"V", "[", 
+           RowBox[{"[", "1", "]"}], "]"}]}]}]}], ";", "\[IndentingNewLine]", 
+       RowBox[{
+        RowBox[{"beta", "[", 
+         RowBox[{"[", "1", "]"}], "]"}], "=", 
+        RowBox[{"Norm", "[", "w", "]"}]}], ";", "\[IndentingNewLine]", 
+       RowBox[{"m", "=", "1"}], ";", "\[IndentingNewLine]", 
+       RowBox[{"For", "[", 
+        RowBox[{
+         RowBox[{"j", "=", "2"}], ",", 
+         RowBox[{"j", "\[LessEqual]", "maxIter"}], ",", 
+         RowBox[{"j", "++"}], ",", 
+         RowBox[{
+          RowBox[{"If", "[", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"beta", "[", 
+              RowBox[{"[", 
+               RowBox[{"j", "-", "1"}], "]"}], "]"}], "<", "tol"}], ",", 
+            RowBox[{
+             RowBox[{"Break", "[", "]"}], ";"}]}], "]"}], ";", 
+          "\[IndentingNewLine]", 
+          RowBox[{
+           RowBox[{"V", "[", 
+            RowBox[{"[", "j", "]"}], "]"}], "=", 
+           RowBox[{"w", "/", 
+            RowBox[{"beta", "[", 
+             RowBox[{"[", 
+              RowBox[{"j", "-", "1"}], "]"}], "]"}]}]}], ";", 
+          "\[IndentingNewLine]", 
+          RowBox[{"w", "=", 
+           RowBox[{"A", ".", 
+            RowBox[{"V", "[", 
+             RowBox[{"[", "j", "]"}], "]"}]}]}], ";", "\[IndentingNewLine]", 
+          RowBox[{
+           RowBox[{"alpha", "[", 
+            RowBox[{"[", "j", "]"}], "]"}], "=", 
+           RowBox[{
+            RowBox[{"V", "[", 
+             RowBox[{"[", "j", "]"}], "]"}], ".", "w"}]}], ";", 
+          "\[IndentingNewLine]", 
+          RowBox[{"w", "=", 
+           RowBox[{"w", "-", 
+            RowBox[{
+             RowBox[{"alpha", "[", 
+              RowBox[{"[", "j", "]"}], "]"}], " ", 
+             RowBox[{"V", "[", 
+              RowBox[{"[", "j", "]"}], "]"}]}], "-", 
+            RowBox[{
+             RowBox[{"beta", "[", 
+              RowBox[{"[", 
+               RowBox[{"j", "-", "1"}], "]"}], "]"}], " ", 
+             RowBox[{"V", "[", 
+              RowBox[{"[", 
+               RowBox[{"j", "-", "1"}], "]"}], "]"}]}]}]}], ";", 
+          "\[IndentingNewLine]", 
+          RowBox[{"(*", 
+           RowBox[{"Full", " ", "reorthogonalization"}], "*)"}], 
+          RowBox[{"w", "=", 
+           RowBox[{"w", "-", 
+            RowBox[{"Sum", "[", 
+             RowBox[{
+              RowBox[{
+               RowBox[{"(", 
+                RowBox[{
+                 RowBox[{"V", "[", 
+                  RowBox[{"[", "i", "]"}], "]"}], ".", "w"}], ")"}], " ", 
+               RowBox[{"V", "[", 
+                RowBox[{"[", "i", "]"}], "]"}]}], ",", 
+              RowBox[{"{", 
+               RowBox[{"i", ",", "1", ",", "j"}], "}"}]}], "]"}]}]}], ";", 
+          "\[IndentingNewLine]", 
+          RowBox[{
+           RowBox[{"beta", "[", 
+            RowBox[{"[", "j", "]"}], "]"}], "=", 
+           RowBox[{"Norm", "[", "w", "]"}]}], ";", "\[IndentingNewLine]", 
+          RowBox[{"m", "=", "j"}], ";"}]}], "]"}], ";", "\[IndentingNewLine]", 
+       RowBox[{"(*", 
+        RowBox[{"Build", " ", "tridiagonal", " ", "matrix"}], "*)"}], 
+       RowBox[{"T", "=", 
+        RowBox[{"SparseArray", "[", 
+         RowBox[{
+          RowBox[{"{", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"Band", "[", 
+              RowBox[{"{", 
+               RowBox[{"1", ",", "1"}], "}"}], "]"}], "\[Rule]", 
+             RowBox[{"alpha", "[", 
+              RowBox[{"[", 
+               RowBox[{"1", ";;", "m"}], "]"}], "]"}]}], ",", 
+            RowBox[{
+             RowBox[{"Band", "[", 
+              RowBox[{"{", 
+               RowBox[{"2", ",", "1"}], "}"}], "]"}], "\[Rule]", 
+             RowBox[{"beta", "[", 
+              RowBox[{"[", 
+               RowBox[{"1", ";;", 
+                RowBox[{"m", "-", "1"}]}], "]"}], "]"}]}], ",", 
+            RowBox[{
+             RowBox[{"Band", "[", 
+              RowBox[{"{", 
+               RowBox[{"1", ",", "2"}], "}"}], "]"}], "\[Rule]", 
+             RowBox[{"beta", "[", 
+              RowBox[{"[", 
+               RowBox[{"1", ";;", 
+                RowBox[{"m", "-", "1"}]}], "]"}], "]"}]}]}], "}"}], ",", 
+          RowBox[{"{", 
+           RowBox[{"m", ",", "m"}], "}"}]}], "]"}]}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{
+        RowBox[{"{", 
+         RowBox[{"vals", ",", "vecs"}], "}"}], "=", 
+        RowBox[{"Eigensystem", "[", 
+         RowBox[{"Normal", "[", "T", "]"}], "]"}]}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"idx", "=", 
+        RowBox[{"Switch", "[", 
+         RowBox[{"which", ",", "\"\<Smallest\>\"", ",", 
+          RowBox[{"Ordering", "[", 
+           RowBox[{"vals", ",", "k"}], "]"}], ",", "\"\<Largest\>\"", ",", 
+          RowBox[{"Ordering", "[", 
+           RowBox[{"vals", ",", 
+            RowBox[{"-", "k"}]}], "]"}], ",", "_", ",", 
+          RowBox[{"Ordering", "[", 
+           RowBox[{"vals", ",", "k"}], "]"}]}], "]"}]}], ";", 
+       "\[IndentingNewLine]", 
+       RowBox[{"vals", "=", 
+        RowBox[{"vals", "[", 
+         RowBox[{"[", "idx", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+       RowBox[{"vecs", "=", 
+        RowBox[{"vecs", "[", 
+         RowBox[{"[", "idx", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+       RowBox[{"If", "[", 
+        RowBox[{
+         RowBox[{"TrueQ", "[", 
+          RowBox[{"OptionValue", "[", "\"\<ReturnVectors\>\"", "]"}], "]"}], 
+         ",", 
+         RowBox[{"{", 
+          RowBox[{"vals", ",", 
+           RowBox[{"vecs", ".", 
+            RowBox[{"V", "[", 
+             RowBox[{"[", 
+              RowBox[{"1", ";;", "m"}], "]"}], "]"}]}]}], "}"}], ",", 
+         "vals"}], "]"}]}]}], "]"}]}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    StyleBox[
+     RowBox[{
+     "The", " ", "first", " ", "7", "  ", "lowest", " ", "eigenvalues"}],
+     FontWeight->"Normal",
+     FontColor->RGBColor[0., 0., 1.]], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Print", "[", 
+     RowBox[{"Timing", "[", 
+      RowBox[{"eigenvals", "=", 
+       RowBox[{"LanczosEigenvalues", "[", 
+        RowBox[{"Hp", ",", "50", ",", 
+         RowBox[{"\"\<Which\>\"", "\[Rule]", "\"\<Smallest\>\""}], ",", 
+         RowBox[{"Tolerance", "\[Rule]", 
+          RowBox[{"10", "^", 
+           RowBox[{"-", "8"}]}]}]}], "]"}]}], "]"}], "]"}], 
+    StyleBox[
+     RowBox[{
+      StyleBox["(*",
+       FontColor->RGBColor[0, 0, 1]], 
+      StyleBox[
+       RowBox[{
+       "CPU", " ", "time", " ", "and", " ", "the", " ", "first", " ", "a", 
+        " ", "few", " ", "eigenvalues"}],
+       FontColor->GrayLevel[0]], 
+      StyleBox[" ",
+       FontColor->RGBColor[0, 0, 1]], 
+      StyleBox["*)",
+       FontColor->RGBColor[0, 0, 1]]}],
+     FontFamily->"Times New Roman",
+     FontSize->16,
+     FontWeight->"Bold"], ";"}], "\n", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"eigenvals", "[", 
+      RowBox[{"[", "i", "]"}], "]"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"i", ",", "1", ",", "7"}], "}"}]}], "]"}], "     ", 
+   StyleBox[
+    RowBox[{
+     StyleBox["(*",
+      FontColor->RGBColor[0, 0, 1]], 
+     StyleBox[
+      RowBox[{
+      "CPU", " ", "time", " ", "and", " ", "the", " ", "first", " ", "a", " ",
+        "few", " ", "eigenvalues"}],
+      FontColor->GrayLevel[0]], 
+     StyleBox[" ",
+      FontColor->RGBColor[0, 0, 1]], 
+     StyleBox["*)",
+      FontColor->RGBColor[0, 0, 1]]}],
+    FontFamily->"Times New Roman",
+    FontSize->16,
+    FontWeight->"Bold"], 
+   StyleBox["\[IndentingNewLine]",
+    FontFamily->"Times New Roman",
+    FontSize->16,
+    FontWeight->"Bold",
+    FontColor->RGBColor[0, 0, 1]], " ", 
+   StyleBox[
+    RowBox[{
+     StyleBox["(*",
+      FontColor->RGBColor[0, 0, 1]], " ", 
+     RowBox[{
+     "Validating", " ", "the", " ", "Simple", " ", "Lanczos", " ", 
+      "Algorithm"}], 
+     StyleBox["*)",
+      FontColor->RGBColor[0, 0, 1]]}],
+    FontFamily->"Times New Roman",
+    FontSize->16,
+    FontWeight->"Bold"], 
+   StyleBox[" ",
+    FontFamily->"Times New Roman",
+    FontSize->16,
+    FontWeight->"Bold",
+    FontColor->RGBColor[0, 0, 1]], 
+   StyleBox["\[IndentingNewLine]",
+    FontFamily->"Times New Roman",
+    FontSize->16,
+    FontWeight->"Bold",
+    FontColor->RGBColor[0, 0, 1]]}]}]], "Input",
+ CellChangeTimes->{{4.005843591609823*^9, 4.005843595740612*^9}},
+ CellLabel->"In[34]:=",ExpressionUUID->"84bdb400-5e0b-494e-9dec-7109d80a9a69"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"0.875`", ",", 
+   RowBox[{"{", 
+    RowBox[{
+    "64.49178366589868`", ",", "68.20676640609535`", ",", 
+     "69.88809195912269`", ",", "69.88809195912272`", ",", 
+     "71.69724146021468`", ",", "71.69724146021477`", ",", 
+     "72.76097008541953`", ",", "73.57042492196169`", ",", 
+     "73.57042492213161`", ",", "74.14332585920013`", ",", 
+     "74.7504017943359`", ",", "74.75040740323914`", ",", 
+     "75.48243982501108`", ",", "76.53964184759718`", ",", 
+     "76.64761073279558`", ",", "76.73430129551379`", ",", 
+     "77.42135109504156`", ",", "78.13368635555364`", ",", 
+     "78.52490202911108`", ",", "78.580743051297`", ",", "78.72343051998428`",
+      ",", "79.12401330264939`", ",", "79.38227339666923`", ",", 
+     "80.38412315105718`", ",", "80.49996366137047`", ",", 
+     "80.6672207660408`", ",", "80.78200686677982`", ",", 
+     "81.14809962544102`", ",", "81.36878664566176`", ",", 
+     "82.09335819863219`", ",", "82.39703214325992`", ",", 
+     "82.5865912164615`", ",", "82.77209986006214`", ",", 
+     "83.14308739890552`", ",", "84.27297736109696`", ",", 
+     "84.46773228068167`", ",", "84.79576750360414`", ",", 
+     "85.12447864631719`", ",", "85.87288282124774`", ",", 
+     "86.2460898591224`", ",", "86.67961471207909`", ",", 
+     "87.11133127652047`", ",", "87.5277250677199`", ",", 
+     "88.28670473443768`", ",", "88.91531055125287`", ",", 
+     "89.1721956350512`", ",", "90.11892798717255`", ",", 
+     "90.41134119722543`", ",", "91.07560101889527`", ",", 
+     "91.4150091187575`"}], "}"}]}], "}"}]], "Print",
+ CellChangeTimes->{4.005843622271229*^9, 4.005843797378046*^9, 
+  4.0060988321404266`*^9},
+ CellLabel->
+  "During evaluation of \
+In[34]:=",ExpressionUUID->"1b9ffd0d-4f24-e040-8465-3ec2caf5d3c3"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+  "64.49178366589868`", ",", "68.20676640609535`", ",", "69.88809195912269`", 
+   ",", "69.88809195912272`", ",", "71.69724146021468`", ",", 
+   "71.69724146021477`", ",", "72.76097008541953`"}], "}"}]], "Output",
+ CellChangeTimes->{4.005843622286852*^9, 4.005843797378046*^9, 
+  4.0060988321404266`*^9},
+ CellLabel->"Out[38]=",ExpressionUUID->"bb64ec32-531a-c742-bf9c-9c4c61f8bb63"]
+}, Open  ]]
+},
+WindowSize->{1080, 606.75},
+WindowMargins->{{-6, Automatic}, {Automatic, -6}},
+FrontEndVersion->"14.0 for Microsoft Windows (64-bit) (December 12, 2023)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"8b72cb27-ffec-4145-a374-cce4c2a4d162"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 16644, 546, 654, "Input",ExpressionUUID->"4f5ccf6a-cb11-374d-a3af-20cc2fd51bbf"],
+Cell[CellGroupData[{
+Cell[17249, 572, 294, 5, 40, "Print",ExpressionUUID->"65a6e46e-a27f-d04d-bcad-7b1bc609562c"],
+Cell[17546, 579, 390, 9, 22, "Print",ExpressionUUID->"94c9727c-e8ee-fa45-b252-f458511a73f9"],
+Cell[17939, 590, 282, 5, 22, "Print",ExpressionUUID->"b07720b1-d2b2-7748-8dd3-189d6c073883"]
+}, Open  ]],
+Cell[18236, 598, 271, 5, 32, "Output",ExpressionUUID->"97fa3e87-97a4-674a-aaed-d15bc58fc78d"],
+Cell[18510, 605, 443, 8, 32, "Output",ExpressionUUID->"2a351a8e-7735-3548-b954-eb422bb79ee8"]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[18990, 618, 12656, 339, 793, "Input",ExpressionUUID->"84bdb400-5e0b-494e-9dec-7109d80a9a69"],
+Cell[31649, 959, 1792, 34, 58, "Print",ExpressionUUID->"1b9ffd0d-4f24-e040-8465-3ec2caf5d3c3"],
+Cell[33444, 995, 423, 8, 32, "Output",ExpressionUUID->"bb64ec32-531a-c742-bf9c-9c4c61f8bb63"]
+}, Open  ]]
+}
+]
+*)
+
